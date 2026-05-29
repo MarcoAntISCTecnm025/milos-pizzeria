@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milo's Pizza - Inicio</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Cabecera principal responsiva -->
+    <header>
+        <img src="img/logo.png" alt="Milo's Pizza Logo" class="logo">
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="menu.html">Nuestro Menú</a></li>
+                <li><a href="contacto.html">Haz tu Pedido</a></li>
+                <li><a href="login.html">Acceder</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Sección de Bienvenida -->
+        <section class="hero">
+            <h1>Bienvenidos a Milo's Pizza</h1>
+            <p>La mejor pizza artesanal, directo a tu mesa. Calidad y sabor en cada rebanada.</p>
+            <a href="menu.html" class="btn btn-hero">Ver Catálogo Completo</a>
+        </section>
+
+        <!-- Sección: Galería del Negocio -->
+        <section class="contenedor-seccion">
+            <h2>Galería del Negocio</h2>
+            <p class="subtitulo-seccion">Conoce nuestras instalaciones y la preparación artesanal de nuestros productos.</p>
+            <div class="galeria-grid">
+                <div class="galeria-item">
+                    <img src="img/local-1.jpg" alt="Instalaciones de Milo's Pizza" onerror="this.src='https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=500'">
+                    <div class="galeria-overlay">Nuestro Local</div>
+                </div>
+                <div class="galeria-item">
+                    <img src="img/ambiente.jpg" alt="Ambiente Familiar" onerror="this.src='https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=500'">
+                    <div class="galeria-overlay">Ambiente Familiar</div>
+                </div>
+                <div class="galeria-item">
+                    <img src="img/preparacion.jpg" alt="Horno Artesanal" onerror="this.src='https://images.unsplash.com/photo-1573821663912-569905455b1c?q=80&w=500'">
+                    <div class="galeria-overlay">Masa Artesanal</div>
+                </div>
+                <div class="galeria-item">
+                    <img src="img/pizza-horno.jpg" alt="Pizza en el horno" onerror="this.src='https://images.unsplash.com/photo-1541745711172-69a6658b61a4?q=80&w=500'">
+                    <div class="galeria-overlay">Ingredientes Frescos</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Ubicación y Contacto Directo -->
+        <section class="contenedor-seccion fondo-alterno">
+            <h2>Ubicación y Contacto Directo</h2>
+            <div class="contacto-dashboard-grid">
+                
+                <!-- Contenedor del Mapa Interactivo -->
+                <div class="mapa-contenedor">
+                    <h3>Visítanos</h3>
+                    <div class="iframe-responsive-wrapper">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3732.322896504547!2d-99.8166549!3d20.697089!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d439bce866a88b%3A0x6b8fdfd4df28db50!2sCadereyta%20de%20Montes%2C%20Qro.!5e0!3m2!1ses-419!2smx!4v1716942000000!5m2!1ses-419!2smx" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                    <p class="direccion-texto">📍 Dirección: Cadereyta de Montes, Querétaro.</p>
+                </div>
+
+                <!-- Canales de Comunicación Directa -->
+                <div class="info-canales">
+                    <h3>Canales de Atención</h3>
+                    <p>Haz clic en cualquiera de nuestros enlaces rápidos para comunicarte con nosotros de forma inmediata:</p>
+                    <ul class="lista-enlaces-contacto">
+                        <li>
+                            <a href="https://www.facebook.com/profile.php?id=100064190165753" target="_blank" class="enlace-contacto fb">
+                                🌐 Facebook Oficial
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://wa.me/524412041053?text=Hola,%20me%20gustaría%20ordenar%20una%20pizza" target="_blank" class="enlace-contacto wa">
+                                💬 WhatsApp: 441 204 1053
+                            </a>
+                        </li>
+                        <li>
+                            <a href="tel:4416881651" class="enlace-contacto tel">
+                                📞 Teléfono Fijo: 441 688 1651
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Milo's Pizza</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,412 @@
+/* --- Estilos Generales --- */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f9f9f9;
+    /* Sticky Footer */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+header {
+    background-color: #E31B13; /* Rojo del logo */
+    padding: 10px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    height: 80px; /* Ajusta este valor si lo quieres más grande o más chico */
+    width: auto;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* --- ESTILOS DE INICIO (INDEX) --- */
+.hero {
+    text-align: center;
+    padding: 60px 20px 20px;
+}
+
+.hero .btn {
+    display: inline-block;
+    width: auto;
+    padding: 12px 30px;
+    text-decoration: none;
+}
+
+.hero + section {
+    text-align: center;
+    padding: 20px 20px 60px;
+}
+
+.hero + section ul {
+    list-style-position: inside;
+    display: inline-block;
+    text-align: left;
+    margin: 0;
+    padding: 0;
+}
+
+/* --- SECCIÓN MENÚ (SIN ANIMACIÓN) --- */
+.menu-header {
+    text-align: center;
+    padding: 40px 20px 20px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.pizza-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    /* Hemos quitado el hover que hacía que se moviera */
+}
+
+.pizza-card .pizza-img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.pizza-card h3 {
+    margin: 10px 0;
+    color: #333;
+}
+
+.pizza-card p {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.pizza-card .price {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #E31B13;
+    margin-bottom: 15px;
+}
+
+.complementos {
+    text-align: center;
+    padding: 40px 20px 60px;
+}
+
+.tabla-titulo {
+    color: #333;
+    margin-top: 40px;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.complementos-table {
+    margin: 0 auto 30px auto;
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 600px;
+    font-size: 1.1rem;
+    background: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.complementos-table th, .complementos-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.complementos-table th {
+    background-color: #E31B13;
+    color: white;
+    font-weight: bold;
+}
+
+.complementos-table tr:last-child td {
+    border-bottom: none;
+}
+
+.complementos-table tr:hover {
+    background-color: #f1f1f1;
+}
+
+.complementos-table td:last-child, .complementos-table th:last-child {
+    text-align: right;
+    font-weight: bold;
+}
+
+/* --- ESTILOS DE FORMULARIOS (LOGIN Y CONTACTO) --- */
+.form-container {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+form {
+    background: white;
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 30px;
+    border-top: 5px solid #E31B13;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Evita que se salga del recuadro */
+}
+
+.btn {
+    background-color: #E31B13;
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    margin-top: 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.btn:hover {
+    background-color: #b3140f; /* Un rojo más oscuro al dar clic */
+}
+
+/* --- FOOTER --- */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #999; /* Gris claro, menos oscuro */
+    font-size: 0.9rem;
+    border-top: 1px solid #eee;
+    background-color: #ffffff;
+}
+/* --- NUEVOS ESTILOS OPTIMIZADOS Y FULL RESPONSIVE --- */
+
+.contenedor-seccion {
+    padding: 40px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.subtitulo-seccion {
+    text-align: center;
+    color: #666;
+    margin-top: -10px;
+    margin-bottom: 30px;
+    font-size: 1rem;
+}
+
+.fondo-alterno {
+    background-color: #f1f1f1;
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Galería de fotos adaptativa */
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.galeria-item {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 220px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.galeria-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.galeria-item:hover img {
+    transform: scale(1.05);
+}
+
+.galeria-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(227, 27, 19, 0.85);
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* Layout del área de Ubicación y Contacto */
+.contacto-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.mapa-contenedor, .info-canales {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    box-sizing: border-box;
+}
+
+.mapa-contenedor h3, .info-canales h3 {
+    margin-top: 0;
+    border-bottom: 2px solid #E31B13;
+    padding-bottom: 8px;
+    color: #333;
+}
+
+/* Contenedor fluido para el mapa (Evita que rompa pantallas chicas) */
+.iframe-responsive-wrapper {
+    position: relative;
+    padding-bottom: 56.25%; /* Relación de aspecto 16:9 */
+    height: 0;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.iframe-responsive-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.direccion-texto {
+    margin-top: 12px; 
+    font-weight: bold; 
+    font-size: 0.95rem; 
+    color: #555;
+}
+
+/* Canales de contacto rápidos */
+.lista-enlaces-contacto {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0 0;
+}
+
+.lista-enlaces-contacto li {
+    margin-bottom: 15px;
+}
+
+.enlace-contacto {
+    display: block;
+    padding: 14px;
+    text-align: center;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: opacity 0.2s;
+}
+
+.enlace-contacto:hover {
+    opacity: 0.9;
+}
+
+.enlace-contacto.fb { background-color: #1877F2; }
+.enlace-contacto.wa { background-color: #25D366; }
+.enlace-contacto.tel { background-color: #333333; }
+
+.btn-hero {
+    max-width: 250px;
+    margin: 15px auto 0 auto;
+}
+
+/* --- MEDIA QUERIES PARA COMPATIBILIDAD MÓVIL (FULL RESPONSIVE) --- */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px 5%;
+        gap: 15px;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 12px;
+        padding: 0;
+    }
+
+    nav a {
+        font-size: 1rem;
+    }
+
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .contenedor-seccion {
+        padding: 30px 4%;
+    }
+
+    .contacto-dashboard-grid {
+        grid-template-columns: 1fr; /* Fuerza una sola columna en pantallas verticales */
+        gap: 20px;
+    }
+    
+    .mapa-contenedor, .info-canales {
+        padding: 15px;
+    }
+}
