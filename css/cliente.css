@@ -1,0 +1,353 @@
+/* ==========================================================================
+   MILO'S PIZZA - CARRITO DE COMPRAS PREMIUM (INTEGRADO A BASE.CSS)
+   ========================================================================== */
+
+:root {
+    --rojo-milos: #E31B13;
+    --rojo-hover: #bd2130;
+    --blanco: #ffffff;
+    --gris-oscuro: #222222;
+    --gris-borde: #e0e0e0;
+    --color-alerta-bg: #fff9e6;
+    --color-alerta-border: #ffe0b2;
+    --color-alerta-text: #b78103;
+    --sombra-premium: 0 4px 20px rgba(0, 0, 0, 0.05);
+    --radius-premium: 12px;
+}
+
+/* --- CONTENEDOR MAESTRO --- */
+.carrito-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 40px 5%;
+    box-sizing: border-box;
+}
+
+.carrito-container h2 {
+    font-size: 2.2rem;
+    color: var(--gris-texto);
+    font-weight: 800;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+/* ==========================================================================
+   DISEÑO EN ESCRITORIO / LAPTOP: ESTRUCTURA PARALELA ASIMÉTRICA
+   ========================================================================== */
+.carrito-layout {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+/* Bloque Izquierdo: Listado de Artículos */
+.carrito-productos {
+    flex: 1; /* Toma el espacio mayoritario izquierdo */
+    background: var(--blanco);
+    padding: 25px;
+    border-radius: var(--radius-premium);
+    box-shadow: var(--sombra-premium);
+    border: 1px solid #f0f0f0;
+}
+
+/* Bloque Derecho: Resumen y Despacho */
+.carrito-resumen {
+    width: 400px; /* Ancho elegante para la caja lateral */
+    background: var(--blanco);
+    padding: 30px;
+    border-radius: var(--radius-premium);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+    border: 1px solid #f0f0f0;
+    position: sticky;
+    top: 30px; /* Se queda estático al hacer scroll vertical */
+}
+
+/* ==========================================================================
+   ESTILOS DE LA TABLA DE ARTÍCULOS
+   ========================================================================== */
+.tabla-carrito {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tabla-carrito th {
+    color: var(--gris-suave);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 15px 10px;
+    border-bottom: 2px solid var(--gris-borde);
+}
+
+.tabla-carrito td {
+    padding: 20px 10px;
+    border-bottom: 1px solid #f5f5f5;
+    vertical-align: middle;
+    color: var(--gris-oscuro);
+    font-size: 1.05rem;
+}
+
+/* Nombres de producto en negrita */
+.tabla-carrito td:first-child {
+    font-weight: bold;
+}
+
+/* Botón de eliminar (Acción) */
+.btn-eliminar {
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: color 0.2s ease;
+    padding: 5px 10px;
+}
+
+.btn-eliminar:hover {
+    color: var(--rojo-milos);
+}
+
+/* Mensaje cuando el carrito está limpio */
+.carrito-vacio-msg {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.carrito-vacio-msg p {
+    font-size: 1.1rem;
+    color: var(--gris-suave);
+}
+
+.carrito-vacio-msg a {
+    color: var(--rojo-milos);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   ESTILOS DEL FORMULARIO Y RESUMEN DE COMPRA
+   ========================================================================== */
+.carrito-resumen h3 {
+    margin-top: 0;
+    font-size: 1.4rem;
+    color: var(--gris-texto);
+    border-bottom: 2px solid #f5f5f5;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.resumen-fila {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.total-precio {
+    font-size: 1.6rem;
+    color: var(--rojo-milos);
+    font-weight: 800;
+}
+
+/* Inputs Premium de Despacho */
+#form-despacho-pedido {
+    display: flex;
+    flex-direction: column;
+}
+
+#form-despacho-pedido label {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--gris-suave);
+    margin-bottom: 8px;
+}
+
+#form-despacho-pedido input,
+#form-despacho-pedido textarea {
+    font-family: inherit;
+    padding: 12px 15px;
+    border: 1px solid var(--gris-borde);
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    background-color: #fafafa;
+    transition: all 0.25s ease;
+}
+
+#form-despacho-pedido input:focus,
+#form-despacho-pedido textarea:focus {
+    outline: none;
+    border-color: var(--rojo-milos);
+    background-color: var(--blanco);
+    box-shadow: 0 0 0 3px rgba(227, 27, 19, 0.1);
+}
+
+#form-despacho-pedido textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* Botón enviar extendido para el bloque formulario */
+#form-despacho-pedido #btn-confirmar {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    margin-top: 5px;
+    box-shadow: 0 4px 12px rgba(227, 27, 19, 0.2);
+}
+
+/* ==========================================================================
+   ALERTA DE SEGURIDAD INTERNA (LOGÍSTICA DE MAYOREO)
+   ========================================================================== */
+.alerta-seguridad {
+    background-color: var(--color-alerta-bg);
+    border: 1px solid var(--color-alerta-border);
+    color: var(--color-alerta-text);
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    line-height: 1.4;
+    margin-bottom: 25px;
+}
+
+.alerta-botones {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.btn-alerta {
+    flex: 1;
+    text-align: center;
+    padding: 10px 5px;
+    font-size: 0.82rem;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: opacity 0.2s;
+}
+
+.btn-alerta:hover {
+    opacity: 0.9;
+}
+
+.btn-alerta.wa {
+    background-color: #25D366;
+    color: var(--blanco);
+}
+
+.btn-alerta.tel {
+    background-color: var(--gris-oscuro);
+    color: var(--blanco);
+}
+
+/* ==========================================================================
+   MEDIA QUERIES: DISPOSITIVOS MEDIANOS (TABLETAS)
+   ========================================================================== */
+@media (max-width: 1024px) and (min-width: 651px) {
+    .carrito-layout {
+        flex-direction: column; /* Cambia a formato de bloques apilados */
+        gap: 30px;
+    }
+
+    .carrito-productos,
+    .carrito-resumen {
+        width: 100%; /* Ambos bloques toman todo el ancho de la tableta */
+        box-sizing: border-box;
+    }
+    
+    .carrito-resumen {
+        position: static; /* Quitamos el comportamiento sticky en tableta */
+    }
+}
+
+/* ==========================================================================
+   MEDIA QUERIES: OPTIMIZACIÓN COMPACTA (MÓVILES DE HASTA 5 PULGADAS)
+   ========================================================================== */
+@media (max-width: 650px) {
+    .carrito-container {
+        padding: 25px 15px;
+    }
+
+    .carrito-container h2 {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+    }
+
+    .carrito-layout {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .carrito-productos,
+    .carrito-resumen {
+        width: 100%;
+        padding: 20px 15px;
+        box-sizing: border-box;
+    }
+
+    /* Transformación táctil adaptativa de la Tabla en móviles pequeños */
+    .tabla-carrito, 
+    .tabla-carrito thead, 
+    .tabla-carrito tbody, 
+    .tabla-carrito th, 
+    .tabla-carrito td, 
+    .tabla-carrito tr {
+        display: block; /* Desarmamos las filas rígidas para que no se corten */
+    }
+
+    .tabla-carrito thead {
+        display: none; /* Escondemos los th superiores para que no estorben */
+    }
+
+    .tabla-carrito tr {
+        border: 1px solid var(--gris-borde);
+        border-radius: 8px;
+        padding: 12px;
+        margin-bottom: 15px;
+        background-color: #fafafa;
+        position: relative;
+    }
+
+    .tabla-carrito td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px dashed #eee;
+        font-size: 0.95rem;
+    }
+
+    .tabla-carrito td:last-child {
+        border-bottom: none;
+    }
+
+    /* Inyectamos los títulos de las columnas mediante pseudoelementos */
+    .tabla-carrito td::before {
+        content: attr(data-label); /* Requerirá que agregues data-label en el JS para perfección total */
+        font-weight: bold;
+        color: var(--gris-suave);
+        font-size: 0.85rem;
+    }
+
+    /* Forzamos que el primer elemento (el nombre del producto) ocupe un rol destacado */
+    .tabla-carrito td:first-child {
+        font-size: 1.1rem;
+        border-bottom: 2px solid var(--gris-borde);
+        padding-bottom: 8px;
+        margin-bottom: 4px;
+    }
+    
+    .tabla-carrito td:first-child::before {
+        content: "Ítem:";
+    }
+
+    .alerta-botones {
+        flex-direction: column;
+        gap: 8px;
+    }
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguimiento de Pedido</title>
+    <link rel="stylesheet" href="css/seguimiento.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Agregué la clase header-dark para poner fondo oscuro -->
+    <header class="header-dark">
+        <img src="img/logo.png" alt="Logo" class="logo">
+    </header>
+
+    <main>
+        <div class="ticket-confirmacion">
+            <h2>Seguimiento de tu pedido</h2>
+            <div id="status-container" class="status-box">
+                <p>Pedido:</p>
+                <strong id="id-pedido-display">#...</strong>
+                
+                <div id="status-badge" class="badge-estado">
+                    <i id="status-icon" class="fa-solid fa-spinner fa-spin"></i>
+                    <span id="status-text">Cargando...</span>
+                </div>
+            </div>
+
+            <div class="ticket-footer" style="margin-top: 30px;">
+                <a href="menu.html" class="btn-volver">
+                    <i class="fa-solid fa-arrow-left"></i> Volver al Menú
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Milo's Pizza - Sabor tradicional</p>
+    </footer>
+
+    <!-- ESTOS SCRIPTS SON LOS QUE TE FALTABAN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/seguimiento.js"></script>
+</body>
+</html>

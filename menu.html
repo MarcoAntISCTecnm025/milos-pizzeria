@@ -4,32 +4,57 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Menú - Milo's Pizza</title>
-    <link rel="stylesheet" href="css/styles.css">
+    <!-- Cargamos únicamente su hoja de estilos todo-en-uno -->
+    <link rel="stylesheet" href="css/menu.css">
+    <!-- CDN de Font Awesome para renderizar los iconos de la barra de navegación -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase-config.js" defer></script>
     <script src="js/menu.js" defer></script>
+    <script src="js/global.js" defer></script>
 </head>
 <body>
     <header>
-        <img src="img/logo.jpg" alt="Milo's Pizza Logo" class="logo">
+        <img src="img/logo.png" alt="Milo's Pizza Logo" class="logo">
         <nav>
             <ul>
                 <li><a href="index.html">Inicio</a></li>
                 <li><a href="menu.html">Nuestro Menú</a></li>
-                <li><a href="contacto.html">Haz tu Pedido</a></li>
-                <li><a href="login.html">Acceder</a></li>
+                
+                <li>
+                    <div class="buscador-pedido" style="display: flex; align-items: center; gap: 5px; margin-right: 10px;">
+                        <input type="text" id="id-busqueda" placeholder="ID Pedido..." style="width: 80px; padding: 5px; border-radius: 4px; border: 1px solid #ccc;">
+                        <button onclick="buscarPedido()" style="padding: 5px 10px; cursor: pointer; border: none; background: #e11d48; color: white; border-radius: 4px;">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="carrito.html" title="Carrito de Compras" class="carrito-link">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span id="contador-carrito" class="badge-carrito">0</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="login.html" title="Acceso Empleados">
+                        <i class="fa-solid fa-user"></i>
+                    </a>
+                </li>
             </ul>
         </nav>
     </header>
 
-    <main>
-        <section class="menu-header">
+    <main class="menu-view-container">
+        <section class="menu-header-premium">
+            <span class="menu-pretitle">Ingredientes Frescos, Sabor Único</span>
             <h1>Nuestras Especialidades</h1>
-            <p>Cargadas dinámicamente desde Supabase PostgreSQL.</p>
+            <p>Selecciona tus pizzas y bebidas favoritas para armar tu pedido a tu gusto.</p>
         </section>
 
-        <section class="menu-grid"></section>
+        <!-- Contenedor donde js/menu.js inyectará dinámicamente las tarjetas de productos -->
+        <section class="menu-grid-premium" id="menu-container"></section>
     </main>
 
     <footer>

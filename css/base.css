@@ -1,0 +1,205 @@
+/* ==========================================================================
+   MILO'S PIZZA - ESTILOS BASE GLOBALES
+   ========================================================================== */
+
+:root {
+    --rojo-milos: #E31B13;
+    --rojo-hover: #bd2130;
+    --gris-fondo: #f9f9f9;
+    --gris-texto: #333333;
+    --gris-suave: #666666;
+    --blanco: #ffffff;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: var(--gris-fondo);
+    color: var(--gris-texto);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+/* Header Institucional */
+header {
+    background-color: var(--rojo-milos);
+    padding: 10px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.logo {
+    height: 70px;
+    width: auto;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+}
+
+nav a {
+    color: var(--blanco);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: opacity 0.2s ease;
+}
+
+nav a:hover {
+    opacity: 0.85;
+}
+
+/* Elementos comunes de Botón */
+.btn {
+    background-color: var(--rojo-milos);
+    color: var(--blanco);
+    border: none;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    transition: background-color 0.2s ease;
+}
+
+.btn:hover {
+    background-color: var(--rojo-hover);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #999999;
+    font-size: 0.9rem;
+    border-top: 1px solid #eeeeee;
+    background-color: var(--blanco);
+}
+
+/* --- ADAPTACIÓN RESPONSIVA (HEADER COMPACTO PARA MÓVILES) --- */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        padding: 15px 5%;
+        gap: 12px;
+    }
+
+    nav ul {
+        gap: 20px;
+    }
+    
+    nav a {
+        font-size: 1rem;
+    }
+}
+/* Burbuja flotante para la cantidad de productos */
+.carrito-link {
+    position: relative;
+    display: inline-block;
+}
+
+.badge-carrito {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background-color: #ffffff; /* Contraste blanco sobre el header rojo */
+    color: #E31B13;            /* Texto en rojo institucional */
+    font-size: 0.75rem;
+    font-weight: bold;
+    border-radius: 50%;
+    padding: 2px 6px;
+    min-width: 12px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+/* ==========================================================================
+   DISPOSITIVOS MÓVILES (OPTIMIZACIÓN ULTRA-COMPACTA PARA PANTALLAS PEQUEÑAS)
+   ========================================================================== */
+@media (max-width: 650px) {
+    header {
+        flex-direction: column;   /* Apilamos logo arriba y navegación abajo */
+        padding: 12px 15px;       /* Reducimos el padding lateral para ganar espacio */
+        gap: 10px;                /* Espacio controlado entre el logo y los botones */
+        align-items: center;
+    }
+
+    .logo {
+        height: 48px;             /* Escalamos el logo para que no se coma la pantalla */
+        width: auto;
+    }
+
+    nav {
+        width: 100%;              /* El menú ocupa todo el ancho disponible */
+    }
+
+    nav ul {
+        display: flex;
+        justify-content: space-around; /* Distribuye los 4 elementos con espacio equitativo */
+        align-items: center;
+        gap: 0;                   /* Quitamos el gap rígido para evitar desbordamientos */
+        width: 100%;
+        padding: 0;
+    }
+
+    nav li {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex: 1;                  /* Cada opción tiene el mismo tamaño de área táctil */
+    }
+
+    nav a {
+        font-size: 0.95rem;       /* Tamaño de texto ideal para pantallas de 5" */
+        padding: 8px 4px;         /* Área de toque vertical cómoda para los dedos */
+        display: inline-block;
+        text-align: center;
+        white-space: nowrap;      /* Evita que "Nuestro Menú" se rompa en dos líneas feo */
+    }
+
+    /* Ajuste específico para los iconos en móvil */
+    nav a i {
+        font-size: 1.2rem;        /* Hacemos los iconos ligeramente más grandes para facilitar el click */
+    }
+
+    /* Reajuste de la burbuja del carrito para que no quede encima del icono en pantallas chicas */
+    .badge-carrito {
+        top: -6px;
+        right: -6px;
+        font-size: 0.7rem;
+        padding: 1px 5px;
+    }
+
+    /* --- AJUSTE ADICIONAL DE LA REJILLA DE PRODUCTOS EN CELULAR --- */
+    #menu-container {
+        grid-template-columns: 1fr; 
+        gap: 25px;
+        padding: 0 5px;           /* Ajuste sutil para que las tarjetas aprovechen el ancho */
+    }
+
+    .pizza-card-media {
+        height: 210px;            /* Proporción ideal para fotos en vertical */
+    }
+
+    .pizza-card-info {
+        padding: 20px;            /* Reducimos aire interno para que no se extienda tanto hacia abajo */
+    }
+
+    .pizza-card-info h3 {
+        font-size: 1.3rem;
+    }
+}

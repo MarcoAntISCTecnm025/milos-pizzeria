@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras - Milo's Pizza</title>
+    
+    <link rel="stylesheet" href="css/carrito.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js" defer></script>
+    <script src="js/order.js" defer></script>
+    <script src="js/global.js" defer></script>
+</head>
+<body>
+    <header>
+        <img src="img/logo.png" alt="Logo" class="logo">
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="menu.html">Nuestro Menú</a></li>
+                
+                <li>
+                    <div class="buscador-pedido">
+                        <input type="text" id="id-busqueda" placeholder="ID Pedido..." style="width: 80px; padding: 5px; border-radius: 4px; border: 1px solid #ccc;">
+                        <button onclick="buscarPedido()" style="padding: 5px 8px; cursor: pointer;">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="carrito.html" title="Carrito de Compras" class="carrito-link">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span id="contador-carrito" class="badge-carrito">0</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="login.html" title="Acceso Empleados">
+                        <i class="fa-solid fa-user"></i>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="carrito-container">
+        <h2>Tu Carrito de Compras</h2>
+        
+        <div class="carrito-layout">
+            <div class="carrito-productos">
+                <table class="tabla-carrito" id="tabla-carrito">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Precio</th>
+                            <th>Cantidad</th>
+                            <th>Total</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="detalles-carrito">
+                        </tbody>
+                </table>
+                <div class="carrito-vacio-msg" id="carrito-vacio-msg" style="display:none;">
+                    <p>No tienes productos en el carrito aún. Visita <a href="menu.html">Nuestro Menú</a>.</p>
+                </div>
+            </div>
+
+            <div class="carrito-resumen">
+                <h3>Resumen de la Orden</h3>
+                <div class="resumen-fila">
+                    <span>Total Acumulado:</span>
+                    <span class="total-precio" id="total-orden">$0.00</span>
+                </div>
+                
+                <div class="alerta-seguridad" id="alerta-mayoreo" style="display: none;">
+                    ⚠️ <strong>Pedido de Mayoreo:</strong> Pedidos mayores a 10 unidades deben ser confirmados vía telefónica.
+                    <div class="alerta-botones">
+                        <a href="https://wa.me/524412041053" target="_blank" class="btn-alerta wa">WhatsApp Directo</a>
+                        <a href="tel:4416881651" class="btn-alerta tel">Llamar 441 688 1651</a>
+                    </div>
+                </div>
+
+                <form id="form-despacho-pedido">
+                    <label for="cliente-nombre">Nombre Completo:</label>
+                    <input type="text" id="cliente-nombre" required minlength="4" maxlength="60" pattern="^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$" title="Solo letras y espacios.">
+
+                    <label for="cliente-telefono">Teléfono de Contacto:</label>
+                    <input type="tel" id="cliente-telefono" required minlength="10" maxlength="10" pattern="^[0-9]{10}$" title="10 dígitos.">
+                    
+                    <label for="tipo-entrega">Tipo de Entrega:</label>
+                    <select id="tipo-entrega" required>
+                        <option value="Domicilio" selected>Envío a domicilio</option>
+                        <option value="Recoger">Recoger en el local</option>
+                        <option value="Local">Comer en el local</option>
+                    </select>
+
+                    <div id="contenedor-direccion">
+                        <label for="cliente-direccion">Dirección de Entrega:</label>
+                        <textarea id="cliente-direccion" placeholder="Calle, número, colonia o referencias..." required minlength="10" maxlength="250"></textarea>
+                    </div>
+
+                    <label for="metodo-pago">Método de Pago:</label>
+                    <select id="metodo-pago" required>
+                        <option value="Efectivo" selected>Efectivo</option>
+                        <option value="Transferencia">Transferencia bancaria</option>
+                    </select>
+
+                    <div id="info-efectivo" style="margin-top: 15px; padding: 12px; background-color: #fef08a; border-radius: 8px;">
+                        <p style="margin: 0; font-size: 0.9rem; color: #713f12; font-weight: 600;">
+                            <i class="fa-solid fa-clock"></i> Preparación: <strong>25 a 35 min</strong>.
+                        </p>
+                    </div>
+
+                    <div id="info-transferencia" style="margin-top: 15px; padding: 15px; background-color: #f3f4f6; border-radius: 8px; display: none;">
+                        <p style="font-weight: bold;">Datos de Transferencia:</p>
+                        <ul>
+                            <li><strong>Banco:</strong> BBVA | <strong>Cuenta:</strong> 0123 4567 8901 2345</li>
+                        </ul>
+                        <a id="btn-wa-comprobante" href="https://wa.me/524412041053" target="_blank" class="btn" style="background-color: #25d366;">Enviar Comprobante</a>
+                    </div>
+                    
+                    <button type="submit" id="btn-confirmar" class="btn" style="margin-top: 20px; width: 100%;">Enviar Pedido</button>
+                </form>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

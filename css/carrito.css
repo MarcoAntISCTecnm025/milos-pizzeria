@@ -1,0 +1,661 @@
+/* ==========================================================================
+   MILO'S PIZZA - INTERFAZ DE CARRITO ULTRA-PREMIUM (AUTÓNOMA)
+   ========================================================================== */
+
+:root {
+    --rojo-milos: #E31B13;
+    --rojo-hover: #bd2130;
+    --rojo-suave: #fdf2f2;
+    --gris-fondo: #fcfcfd;
+    --gris-texto: #1a1a1a;
+    --gris-suave: #707074;
+    --blanco: #ffffff;
+    --gris-borde: #e4e4e7;
+    --color-alerta-bg: #fff9e6;
+    --color-alerta-border: #ffe0b2;
+    --color-alerta-text: #b78103;
+    --sombra-card: 0 10px 30px rgba(0, 0, 0, 0.04);
+    --sombra-input: 0 2px 6px rgba(0, 0, 0, 0.02);
+    --radius-premium: 20px; /* Bordes más curvos y modernos */
+    --radius-smooth: 12px;
+}
+
+/* --- ESTILOS BASE --- */
+body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    margin: 0;
+    background-color: var(--gris-fondo);
+    color: var(--gris-texto);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- HEADER INSTITUCIONAL --- */
+header {
+    background-color: var(--rojo-milos);
+    padding: 15px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(227, 27, 19, 0.15);
+    box-sizing: border-box;
+}
+
+.logo {
+    height: 65px;
+    width: auto;
+    transition: transform 0.3s ease;
+}
+.logo:hover {
+    transform: scale(1.03);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+}
+
+nav a {
+    color: var(--blanco);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.05rem;
+    transition: all 0.25s ease;
+    opacity: 0.9;
+}
+
+nav a:hover {
+    opacity: 1;
+    transform: translateY(-1px);
+}
+
+.carrito-link {
+    position: relative;
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px 14px;
+    border-radius: 12px;
+}
+
+.badge-carrito {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: var(--blanco);
+    color: var(--rojo-milos);
+    font-size: 0.75rem;
+    font-weight: 800;
+    border-radius: 50%;
+    padding: 2px 7px;
+    min-width: 14px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* --- ESTRUCTURA PRINCIPAL DEL CARRITO --- */
+.carrito-container {
+    flex: 1;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 50px 6%;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.carrito-container h2 {
+    font-size: 2.4rem;
+    font-weight: 850;
+    letter-spacing: -0.5px;
+    margin-top: 0;
+    margin-bottom: 35px;
+    color: #111111;
+}
+
+.carrito-layout {
+    display: flex;
+    gap: 45px;
+    align-items: flex-start;
+}
+
+/* --- CONTENEDOR IZQUIERDO (PRODUCTOS) --- */
+.carrito-productos {
+    flex: 1;
+    background: var(--blanco);
+    padding: 35px;
+    border-radius: var(--radius-premium);
+    box-shadow: var(--sombra-card);
+    border: 1px solid var(--gris-borde);
+    box-sizing: border-box;
+}
+
+/* Estilización Avanzada de la Tabla */
+.tabla-carrito {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tabla-carrito th {
+    color: var(--gris-suave);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--gris-borde);
+}
+
+.tabla-carrito td {
+    padding: 25px 10px;
+    border-bottom: 1px solid #f1f1f4;
+    vertical-align: middle;
+    color: var(--gris-texto);
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+/* Nombre del Ítem Destacado */
+.tabla-carrito td:first-child {
+    font-weight: 700;
+    color: #111111;
+    font-size: 1.1rem;
+}
+
+/* Estilización del Input de Cantidad Inteligente */
+.tabla-carrito input[type="number"] {
+    width: 65px;
+    padding: 8px 10px;
+    border: 1px solid var(--gris-borde);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gris-texto);
+    text-align: center;
+    background-color: #fafafa;
+    transition: all 0.2s ease;
+}
+
+.tabla-carrito input[type="number"]:focus {
+    outline: none;
+    border-color: var(--rojo-milos);
+    background-color: var(--blanco);
+    box-shadow: 0 0 0 3px rgba(227, 27, 19, 0.08);
+}
+
+/* Botón de Eliminar Renovado Estilo Minimal */
+.btn-eliminar {
+    background: var(--rojo-suave);
+    border: none;
+    color: var(--rojo-milos);
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-eliminar:hover {
+    background: var(--rojo-milos);
+    color: var(--blanco);
+    transform: translateY(-1px);
+}
+
+/* --- CONTENEDOR DERECHO (RESUMEN PREMIUM) --- */
+.carrito-resumen {
+    width: 420px;
+    background: var(--blanco);
+    padding: 35px;
+    border-radius: var(--radius-premium);
+    box-shadow: var(--sombra-card);
+    border: 1px solid var(--gris-borde);
+    position: sticky;
+    top: 40px;
+    box-sizing: border-box;
+}
+
+.carrito-resumen h3 {
+    margin-top: 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #111111;
+    margin-bottom: 25px;
+}
+
+.resumen-fila {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    background: #f8f8fa;
+    padding: 15px 20px;
+    border-radius: var(--radius-smooth);
+}
+
+.resumen-fila span:first-child {
+    color: var(--gris-suave);
+    font-weight: 600;
+}
+
+.total-precio {
+    font-size: 1.8rem;
+    color: var(--rojo-milos);
+    font-weight: 850;
+    letter-spacing: -0.5px;
+}
+
+/* Formulario con Inputs Flotantes Estilizados */
+#form-despacho-pedido {
+    display: flex;
+    flex-direction: column;
+}
+
+#form-despacho-pedido label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--gris-texto);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#form-despacho-pedido input,
+#form-despacho-pedido textarea {
+    font-family: inherit;
+    padding: 14px 16px;
+    border: 1px solid var(--gris-borde);
+    border-radius: var(--radius-smooth);
+    margin-bottom: 24px;
+    font-size: 1rem;
+    background-color: #fafafa;
+    color: var(--gris-texto);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--sombra-input);
+}
+
+#form-despacho-pedido input:focus,
+#form-despacho-pedido textarea:focus {
+    outline: none;
+    border-color: var(--rojo-milos);
+    background-color: var(--blanco);
+    box-shadow: 0 0 0 4px rgba(227, 27, 19, 0.08);
+}
+
+#form-despacho-pedido textarea {
+    min-height: 100px;
+    resize: none;
+}
+
+/* Botón de Enviar de Alto Impacto */
+#form-despacho-pedido #btn-confirmar {
+    width: 100%;
+    background-color: var(--rojo-milos);
+    color: var(--blanco);
+    border: none;
+    padding: 16px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: var(--radius-smooth);
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(227, 27, 19, 0.25);
+    transition: all 0.25s ease;
+}
+
+#form-despacho-pedido #btn-confirmar:hover {
+    background-color: var(--rojo-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(227, 27, 19, 0.35);
+}
+
+#form-despacho-pedido #btn-confirmar:active {
+    transform: translateY(0);
+}
+
+/* --- FOOTER INSTITUCIONAL --- */
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--gris-suave);
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-top: 1px solid var(--gris-borde);
+    background-color: var(--blanco);
+    box-sizing: border-box;
+    margin-top: auto;
+}
+
+/* ==========================================================================
+   MEDIA QUERIES: DISPOSITIVOS MEDIANOS (TABLETAS)
+   ========================================================================== */
+@media (max-width: 1024px) and (min-width: 651px) {
+    .carrito-layout {
+        flex-direction: column;
+        gap: 35px;
+    }
+    .carrito-productos,
+    .carrito-resumen {
+        width: 100%;
+    }
+    .carrito-resumen {
+        position: static;
+    }
+}
+
+/* ==========================================================================
+   MEDIA QUERIES: OPTIMIZACIÓN MÓVILES (HASTA 5 PULGADAS)
+   ========================================================================== */
+@media (max-width: 650px) {
+    header {
+        flex-direction: column;
+        padding: 15px 20px;
+        gap: 12px;
+    }
+    .logo {
+        height: 50px;
+    }
+    nav {
+        width: 100%;
+    }
+    nav ul {
+        justify-content: space-around;
+        gap: 0;
+        width: 100%;
+    }
+    nav a {
+        font-size: 0.95rem;
+    }
+    
+    .carrito-container {
+        padding: 30px 16px;
+    }
+    .carrito-container h2 {
+        font-size: 1.9rem;
+        margin-bottom: 25px;
+    }
+    .carrito-layout {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .carrito-productos,
+    .carrito-resumen {
+        width: 100%;
+        padding: 25px 18px;
+    }
+
+    /* Transformación de Tabla a Fichas Táctiles */
+    .tabla-carrito, .tabla-carrito thead, .tabla-carrito tbody, .tabla-carrito th, .tabla-carrito td, .tabla-carrito tr {
+        display: block;
+    }
+    .tabla-carrito thead {
+        display: none;
+    }
+    .tabla-carrito tr {
+        border: 1px solid var(--gris-borde);
+        border-radius: 14px;
+        padding: 15px;
+        margin-bottom: 18px;
+        background-color: #fafafa;
+        box-shadow: var(--sombra-input);
+    }
+    .tabla-carrito td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px dashed #e4e4e7;
+        font-size: 0.98rem;
+    }
+    .tabla-carrito td:last-child {
+        border-bottom: none;
+    }
+    .tabla-carrito td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        color: var(--gris-suave);
+        font-size: 0.85rem;
+    }
+    .tabla-carrito td:first-child {
+        font-size: 1.15rem;
+        border-bottom: 2px solid var(--gris-borde);
+        padding-bottom: 10px;
+        margin-bottom: 6px;
+    }
+    .tabla-carrito td:first-child::before {
+        content: "Ítem";
+    }
+    .btn-eliminar {
+        width: 100%;
+        text-align: center;
+        padding: 10px;
+    }
+}
+/* ==========================================================================
+   ESTILOS PREMIUM PARA EL FORMULARIO DE DESPACHO (MILO'S PIZZA)
+   ========================================================================== */
+
+#form-despacho-pedido {
+    max-width: 550px;
+    margin: 20px auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e4e4e7;
+    font-family: inherit;
+}
+
+/* Etiquetas del formulario */
+#form-despacho-pedido label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 8px;
+    margin-top: 18px;
+}
+#form-despacho-pedido label:first-of-type {
+    margin-top: 0; /* Quita el margen superior al primer elemento */
+}
+
+/* Inputs, Selects y Textareas unificados */
+#form-despacho-pedido input[type="text"],
+#form-despacho-pedido select,
+#form-despacho-pedido textarea {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    color: #374151;
+    background-color: #f9fafb;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition: all 0.25s ease-in-out;
+    font-family: inherit;
+}
+
+/* Efecto Focus al hacer clic en los campos */
+#form-despacho-pedido input[type="text"]:focus,
+#form-despacho-pedido select:focus,
+#form-despacho-pedido textarea:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: #E31B13; /* El color rojo característico de Milo's Pizza */
+    box-shadow: 0 0 0 4px rgba(227, 27, 19, 0.1);
+}
+
+/* Estilo específico para el área de texto de la dirección */
+#form-despacho-pedido textarea {
+    resize: vertical;
+    min-height: 90px;
+    line-height: 1.5;
+}
+
+/* Animación sutil cuando aparece/desaparece el contenedor de dirección */
+#contenedor-direccion {
+    transition: all 0.3s ease;
+}
+
+/* ==========================================================================
+   CAJAS DE INFORMACIÓN DINÁMICA (EFECTIVO Y TRANSFERENCIA)
+   ========================================================================== */
+
+#info-efectivo {
+    margin-top: 18px;
+    padding: 14px 16px !important;
+    background-color: #fef9c3 !important; /* Amarillo suave */
+    border: 1px solid #fef08a !important;
+    border-radius: 10px !important;
+    box-shadow: 0 2px 4px rgba(254, 240, 138, 0.2);
+}
+
+#info-transferencia {
+    margin-top: 18px;
+    padding: 18px !important;
+    background-color: #f8fafc !important; /* Gris azulado premium */
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+}
+
+#info-transferencia ul {
+    list-style-type: none;
+    padding-left: 0 !important;
+}
+
+#info-transferencia li {
+    position: relative;
+    padding-left: 15px;
+    margin-bottom: 6px;
+}
+
+#info-transferencia li::before {
+    content: "•";
+    color: #E31B13; /* Viñeta roja personalizada */
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+/* Botón de WhatsApp para enviar el comprobante */
+#btn-wa-comprobante {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    background-color: #25d366;
+    color: white !important;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.2);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+#btn-wa-comprobante:hover {
+    background-color: #20ba5a;
+    transform: translateY(-1px);
+}
+
+#btn-wa-comprobante:active {
+    transform: translateY(1px);
+}
+
+/* ==========================================================================
+   BOTÓN DE ENVÍO PRINCIPAL
+   ========================================================================== */
+
+#form-despacho-pedido #btn-confirmar {
+    width: 100%;
+    background-color: #E31B13;
+    color: #ffffff;
+    border: none;
+    padding: 14px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(227, 27, 19, 0.25);
+    transition: all 0.2s ease-in-out;
+}
+
+#form-despacho-pedido #btn-confirmar:hover {
+    background-color: #c4140e;
+    box-shadow: 0 6px 20px rgba(227, 27, 19, 0.35);
+}
+
+#form-despacho-pedido #btn-confirmar:active {
+    transform: scale(0.98);
+}
+
+/* Estilos para el Ticket de Confirmación */
+.ticket-confirmacion {
+    background: #fff;
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+    border-top: 5px solid #25D366; /* Color de éxito */
+    position: relative;
+}
+
+.ticket-header i {
+    font-size: 50px;
+    color: #25D366;
+    margin-bottom: 10px;
+}
+
+.ticket-header h2 {
+    margin: 10px 0;
+    color: #333;
+}
+
+.ticket-id {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #000;
+    margin: 15px 0;
+    padding: 10px;
+    background: #f9f9f9;
+    border-bottom: 2px dashed #ccc;
+    border-top: 2px dashed #ccc;
+}
+
+.ticket-body p {
+    color: #666;
+    margin: 5px 0;
+}
+
+.ticket-footer {
+    margin-top: 25px;
+}
+/* Ajuste para el buscador en el nav */
+.buscador-pedido {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-right: 15px; /* Separación con el carrito */
+}
+
+/* Ocultar en pantallas muy pequeñas para no romper el diseño */
+@media (max-width: 600px) {
+    .buscador-pedido {
+        display: none;
+    }
+    
+}
+nav ul {
+    display: flex;
+    align-items: center; /* Alinea verticalmente iconos y texto */
+    list-style: none;
+    gap: 20px;          /* Espaciado uniforme entre cada elemento */
+}

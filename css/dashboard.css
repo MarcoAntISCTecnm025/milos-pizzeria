@@ -1,0 +1,191 @@
+/* ==========================================================================
+   MILO'S PIZZA - SISTEMA DE ADMINISTRACIÓN V2.0
+   ========================================================================== */
+
+:root {
+    --rojo-milos: #E31B13;
+    --rojo-oscuro: #b91c1c;
+    --bg-main: #f8fafc;
+    --card-bg: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    
+    /* Estados */
+    --color-pendiente: #eab308;
+    --color-preparacion: #f97316;
+    --color-camino: #3b82f6;
+    --color-entregado: #22c55e;
+    
+    --borde-radio: 10px;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+}
+
+/* --- CABECERA --- */
+.dash-header {
+    background-color: var(--rojo-milos); /* Alineado a marca */
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+}
+
+.header-brand { display: flex; align-items: center; gap: 15px; }
+.logo-icon { font-size: 1.8rem; }
+.header-actions { display: flex; align-items: center; gap: 20px; }
+
+/* Botón de Cierre de Sesión destacado */
+.btn-logout {
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-logout:hover {
+    background-color: white;
+    color: var(--rojo-milos);
+}
+
+/* --- TABLERO KANBAN --- */
+.dashboard-kanban {
+    display: flex;
+    gap: 16px;
+    padding: 20px;
+    height: calc(100vh - 80px);
+    overflow-x: auto;
+}
+
+.kanban-column {
+    flex: 1;
+    min-width: 300px;
+    background-color: #e2e8f0;
+    border-radius: var(--borde-radio);
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+}
+
+.column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5px 10px 5px;
+}
+
+.column-header h3 {
+    margin: 0;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #475569;
+}
+
+.badge-count {
+    background: #cbd5e1;
+    color: #1e293b;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+/* --- TARJETAS --- */
+.pedido-card {
+    background: white;
+    border-radius: 8px;
+    padding: 15px;
+    border-left: 4px solid var(--rojo-milos); /* Identidad de marca */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    margin-bottom: 10px;
+}
+
+.id-ticket { color: var(--rojo-milos); font-weight: 800; }
+
+.card-acciones button {
+    width: 100%;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: filter 0.2s;
+}
+
+.card-acciones button:hover { filter: brightness(1.1); }
+
+/* Colores de botones específicos */
+.btn-preparar { background-color: var(--color-preparacion); }
+.btn-enviar { background-color: var(--color-camino); }
+.btn-entregar { background-color: var(--color-entregado); }
+
+/* --- LOGIN BOX --- */
+.login-box {
+    border-top: 6px solid var(--rojo-milos);
+    border-radius: var(--borde-radio);
+    padding: 40px;
+}
+
+button#btn-login {
+    background-color: var(--rojo-milos);
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 12px;
+    border-radius: 4px;
+    font-weight: 700;
+    margin-top: 20px;
+}
+/* --- ESCENARIO TABLERO KANBAN --- */
+.dashboard-kanban {
+    display: flex;
+    gap: 16px;
+    padding: 20px;
+    height: calc(100vh - 80px); /* Ocupa el 100% de la pantalla menos el header */
+    overflow-x: auto;
+    align-items: stretch;
+}
+
+.kanban-column {
+    flex: 1;
+    min-width: 300px;
+    background-color: #e2e8f0;
+    border-radius: var(--borde-radio);
+    display: flex;
+    flex-direction: column; /* Importante para apilar header y tarjetas */
+    padding: 12px;
+    max-height: 100%;       /* Fuerza a la columna a no salirse del contenedor */
+    overflow: hidden;       /* Oculta lo que se salga de la columna */
+}
+
+/* El header siempre arriba y las tarjetas abajo ocupando el resto */
+.cards-container {
+    flex: 1;                /* Esto hace que crezca para llenar el espacio disponible */
+    overflow-y: auto;       /* ¡Aquí está la magia! Scroll independiente por columna */
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-right: 4px;
+    margin-top: 10px;
+}
+
+/* Opcional: Estilo elegante para el scroll */
+.cards-container::-webkit-scrollbar {
+    width: 6px;
+}
+.cards-container::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 10px;
+}

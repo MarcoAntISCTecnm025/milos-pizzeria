@@ -4,103 +4,162 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Milo's Pizza - Inicio</title>
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js" defer></script>
+    <script src="js/order.js" defer></script>
+    <script src="js/global.js" defer></script>
 </head>
 <body>
-    <!-- Cabecera principal responsiva -->
     <header>
-        <img src="img/logo.png" alt="Milo's Pizza Logo" class="logo">
+        <img src="img/logo.png" alt="Logo" class="logo">
         <nav>
             <ul>
                 <li><a href="index.html">Inicio</a></li>
                 <li><a href="menu.html">Nuestro Menú</a></li>
-                <li><a href="contacto.html">Haz tu Pedido</a></li>
-                <li><a href="login.html">Acceder</a></li>
+                
+                <li>
+                    <div class="buscador-pedido" style="display: flex; align-items: center; gap: 5px; margin-right: 10px;">
+                        <input type="text" id="id-busqueda" placeholder="ID Pedido..." style="width: 80px; padding: 5px; border-radius: 4px; border: 1px solid #ccc;">
+                        <button onclick="buscarPedido()" style="padding: 5px 10px; cursor: pointer; border: none; background: #e11d48; color: white; border-radius: 4px;">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="carrito.html" title="Carrito de Compras" class="carrito-link">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span id="contador-carrito" class="badge-carrito">0</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="login.html" title="Acceso Empleados">
+                        <i class="fa-solid fa-user"></i>
+                    </a>
+                </li>
             </ul>
         </nav>
     </header>
 
     <main>
-        <!-- Sección de Bienvenida -->
-        <section class="hero">
-            <h1>Bienvenidos a Milo's Pizza</h1>
-            <p>La mejor pizza artesanal, directo a tu mesa. Calidad y sabor en cada rebanada.</p>
-            <a href="menu.html" class="btn btn-hero">Ver Catálogo Completo</a>
-        </section>
-
-        <!-- Sección: Galería del Negocio -->
-        <section class="contenedor-seccion">
-            <h2>Galería del Negocio</h2>
-            <p class="subtitulo-seccion">Conoce nuestras instalaciones y la preparación artesanal de nuestros productos.</p>
-            <div class="galeria-grid">
-                <div class="galeria-item">
-                    <img src="img/local-1.jpg" alt="Instalaciones de Milo's Pizza" onerror="this.src='https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=500'">
-                    <div class="galeria-overlay">Nuestro Local</div>
+        <section class="hero-inicio">
+            <div class="hero-grid-wrapper">
+                <div class="hero-content">
+                    <span class="hero-tag">Sabor Artesanal Destacado</span>
+                    <h1>Bienvenidos a <span class="text-brand">Milo's Pizza</span></h1>
+                    <p>La mejor pizza artesanal, directo a tu mesa. Calidad, pasión e ingredientes frescos de la región en cada rebanada.</p>
+                    <a href="menu.html" class="btn-cta-premium">
+                        <span>Ver Catálogo Completo</span>
+                        <i class="fa-solid fa-arrow-right-long"></i>
+                    </a>
                 </div>
-                <div class="galeria-item">
-                    <img src="img/ambiente.jpg" alt="Ambiente Familiar" onerror="this.src='https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=500'">
-                    <div class="galeria-overlay">Ambiente Familiar</div>
-                </div>
-                <div class="galeria-item">
-                    <img src="img/preparacion.jpg" alt="Horno Artesanal" onerror="this.src='https://images.unsplash.com/photo-1573821663912-569905455b1c?q=80&w=500'">
-                    <div class="galeria-overlay">Masa Artesanal</div>
-                </div>
-                <div class="galeria-item">
-                    <img src="img/pizza-horno.jpg" alt="Pizza en el horno" onerror="this.src='https://images.unsplash.com/photo-1541745711172-69a6658b61a4?q=80&w=500'">
-                    <div class="galeria-overlay">Ingredientes Frescos</div>
+                <div class="hero-media">
+                    <div class="hero-image-frame">
+                        <img src="img/hero.avif" alt="Ilustración Milo's Pizza" class="hero-img-element">
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Sección: Ubicación y Contacto Directo -->
-        <section class="contenedor-seccion fondo-alterno">
-            <h2>Ubicación y Contacto Directo</h2>
-            <div class="contacto-dashboard-grid">
-                
-                <!-- Contenedor del Mapa Interactivo -->
-                <div class="mapa-contenedor">
-                    <h3>Visítanos</h3>
-                    <div class="iframe-responsive-wrapper">
-                        <iframe 
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3732.322896504547!2d-99.8166549!3d20.697089!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d439bce866a88b%3A0x6b8fdfd4df28db50!2sCadereyta%20de%20Montes%2C%20Qro.!5e0!3m2!1ses-419!2smx!4v1716942000000!5m2!1ses-419!2smx" 
-                            style="border:0;" 
-                            allowfullscreen="" 
-                            loading="lazy" 
-                            referrerpolicy="no-referrer-when-downgrade">
-                        </iframe>
+        <section class="seccion-premium bg-light">
+            <div class="seccion-header">
+                <h2>Galería del Negocio</h2>
+                <p>Conoce nuestras instalaciones y la preparación artesanal de nuestros productos.</p>
+            </div>
+            
+            <div class="galeria-milos-grid">
+                <article class="galeria-card-milos">
+                    <div class="galeria-img-container">
+                        <img src="img/inicio/index001.webp" alt="Nuestras Instalaciones en Cadereyta" onerror="this.src='https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=400'">
                     </div>
-                    <p class="direccion-texto">📍 Dirección: Cadereyta de Montes, Querétaro.</p>
+                    <div class="galeria-content-box">
+                        <span class="galeria-meta">01 / PROCESO</span>
+                        <h3>Calidad Garantizada</h3>
+                    </div>
+                </article>
+
+                <article class="galeria-card-milos">
+                    <div class="galeria-img-container">
+                        <img src="img/inicio/index002.webp" alt="Preparación artesanal de la masa" onerror="this.src='https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=400'">
+                    </div>
+                    <div class="galeria-content-box">
+                        <span class="galeria-meta">02 / ORIGEN</span>
+                        <h3>Nuestras Instalaciones</h3>
+                    </div>
+                </article>
+
+                <article class="galeria-card-milos">
+                    <div class="galeria-img-container">
+                        <img src="img/inicio/index003.webp" alt="Ingredientes frescos de calidad" onerror="this.src='https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?q=80&w=400'">
+                    </div>
+                    <div class="galeria-content-box">
+                        <span class="galeria-meta">03 / TRADICIÓN</span>
+                        <h3>Te Esperamos</h3>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="seccion-premium">
+            <div class="contacto-modern-grid">
+                <div class="card-mapa-interactive">
+                    <div class="card-mapa-header">
+                        <div class="icon-indicator"><i class="fa-solid fa-location-dot"></i></div>
+                        <div>
+                            <h3>Visítanos en Sucursal</h3>
+                            <p class="direccion-sub">Cadereyta de Montes, Querétaro, México</p>
+                        </div>
+                    </div>
+                    <div class="map-wrapper">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3733.3082333066304!2d-99.816223!3d20.697672!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjDCsDQxJzUxLjYiTiA5OcKwNDgnNTguNCJX!5e0!3m2!1ses-419!2smx!4v1680000000000!5m2!1ses-419!2smx" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
                 </div>
 
-                <!-- Canales de Comunicación Directa -->
-                <div class="info-canales">
-                    <h3>Canales de Atención</h3>
-                    <p>Haz clic en cualquiera de nuestros enlaces rápidos para comunicarte con nosotros de forma inmediata:</p>
-                    <ul class="lista-enlaces-contacto">
-                        <li>
-                            <a href="https://www.facebook.com/profile.php?id=100064190165753" target="_blank" class="enlace-contacto fb">
-                                🌐 Facebook Oficial
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://wa.me/524412041053?text=Hola,%20me%20gustaría%20ordenar%20una%20pizza" target="_blank" class="enlace-contacto wa">
-                                💬 WhatsApp: 441 204 1053
-                            </a>
-                        </li>
-                        <li>
-                            <a href="tel:4416881651" class="enlace-contacto tel">
-                                📞 Teléfono Fijo: 441 688 1651
-                            </a>
-                        </li>
-                    </ul>
-                </div>
+                <div class="card-canales-communication">
+                    <div class="canales-header">
+                        <h3>Atención Rápida</h3>
+                        <p>¿Prefieres ordenar directo por llamada o resolver dudas al instante? Elige tu canal preferido:</p>
+                    </div>
+                    
+                    <div class="canales-action-stack">
+                        <a href="https://wa.me/524412041053" target="_blank" class="canal-row card-wa">
+                            <div class="canal-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                            <div class="canal-details">
+                                <span class="canal-title">WhatsApp Sucursal</span>
+                                <span class="canal-subtitle">Respuesta inmediata por chat</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right arrow-action"></i>
+                        </a>
 
+                        <a href="tel:4416881651" class="canal-row card-tel">
+                            <div class="canal-icon"><i class="fa-solid fa-phone"></i></div>
+                            <div class="canal-details">
+                                <span class="canal-title">Llamar Directo</span>
+                                <span class="canal-subtitle">Línea de atención: 441 688 1651</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right arrow-action"></i>
+                        </a>
+
+                        <a href="https://www.facebook.com/share/17qejvu6Me/" target="_blank" class="canal-row card-fb">
+                            <div class="canal-icon"><i class="fa-brands fa-facebook-f"></i></div>
+                            <div class="canal-details">
+                                <span class="canal-title">Comunidad Facebook</span>
+                                <span class="canal-subtitle">Síguenos para dinámicas y promociones</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right arrow-action"></i>
+                        </a>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
 
     <footer>
-        <p>&copy; 2026 Milo's Pizza</p>
+        <p>© 2026 Milo's Pizza - Sabor tradicional</p>
     </footer>
 </body>
 </html>

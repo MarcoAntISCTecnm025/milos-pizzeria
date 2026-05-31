@@ -1,0 +1,154 @@
+/* 1. RESET Y CONFIGURACIÓN BASE (Para que sea independiente) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f8fafc;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #334155;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 2. HEADER Y LOGO */
+header {
+    background: #ffffff;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+header .logo {
+    max-width: 150px;
+    height: auto;
+}
+
+/* 3. CONTENEDOR PRINCIPAL (TICKET) */
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.ticket-confirmacion {
+    background: #ffffff;
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    text-align: center;
+    border: 1px solid #e2e8f0;
+}
+
+/* 4. CAJA DE ESTADO Y COLORES */
+.status-box {
+    margin: 25px 0;
+    padding: 20px;
+    background: #f1f5f9;
+    border-radius: 15px;
+}
+
+#id-pedido-display { 
+    font-size: 2rem; 
+    color: #0f172a; 
+    display: block; 
+    margin: 10px 0;
+}
+
+.badge-estado {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 1.25rem;
+    padding: 15px;
+    border-radius: 12px;
+    font-weight: 700;
+    transition: all 0.5s ease;
+}
+
+.status-pendiente { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.status-cocina { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+.status-en-camino { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.status-entregado { background: #e0e7ff; color: #3730a3; border: 1px solid #c7d2fe; }
+
+/* 5. BOTÓN Y ANIMACIONES */
+.btn-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 25px;
+    background: #333;
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.btn-volver:hover { background: #e11d48; }
+
+.badge-estado i { font-size: 1.5rem; }
+.fa-spinner { animation: spin 1s linear infinite; }
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* 6. FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+/* RESET BÁSICO */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background-color: #f8fafc; font-family: sans-serif; }
+
+/* HEADER */
+header { display: flex; justify-content: center; padding: 20px; background: #fff; border-bottom: 1px solid #eee; }
+.logo { max-width: 150px; }
+
+/* TICKET */
+.ticket-confirmacion { background: #fff; max-width: 450px; margin: 40px auto; padding: 30px; border-radius: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); text-align: center; }
+
+/* ESTADO */
+.badge-estado { 
+    display: flex; align-items: center; justify-content: center; gap: 10px; 
+    padding: 15px; border-radius: 10px; margin-top: 15px; font-weight: bold; 
+}
+/* Forzamos colores para probar */
+.status-pendiente { background: #fef3c7; color: #92400e; border: 2px solid #fbbf24; }
+
+/* BOTÓN VOLVER */
+.btn-volver { 
+    display: inline-block; padding: 12px 25px; 
+    background: #e11d48; /* Color ROJO que pediste */
+    color: white; text-decoration: none; border-radius: 25px; font-weight: bold; 
+}
+/* ... (todo tu CSS anterior) ... */
+
+/* ESTILO PARA EL HEADER DARK */
+.header-dark {
+    background-color: #E31B13!important; /* Azul oscuro elegante */
+    padding: 15px;
+    text-align: center;
+}
+
+.header-dark .logo {
+    max-width: 150px;
+    filter: brightness(0) invert(1); /* Esto vuelve tu logo blanco en color negro para que contraste */
+}
+
+/* Asegurar que el badge inicial no se vea raro antes de cargar */
+.badge-estado {
+    background: #f1f5f9;
+    color: #64748b;
+}

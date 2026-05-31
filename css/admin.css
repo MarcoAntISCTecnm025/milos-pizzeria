@@ -1,0 +1,88 @@
+/* ==========================================================================
+   MILO'S PIZZA - MÓDULO ADMINISTRATIVO (LOGIN Y PANEL DE PEDIDOS DE CAJA)
+   ========================================================================== */
+
+/* Contenedores de Formulario */
+.form-container {
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    background: var(--blanco);
+    width: 100%;
+    max-width: 400px;
+    padding: 35px;
+    border-top: 5px solid var(--rojo-milos);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.login-box h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: var(--gris-texto);
+    text-align: center;
+}
+
+form label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+form input, form textarea {
+    width: 100%;
+    padding: 11px;
+    margin-top: 6px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+/* Grid del Panel de Pedidos para la Tableta del Cajero */
+.pedidos-container {
+    width: 95%;
+    max-width: 1400px;
+    margin: 30px auto;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--rojo-milos);
+    padding-bottom: 12px;
+    margin-bottom: 25px;
+}
+
+.grid-pedidos-panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+.pedido-card {
+    background: var(--blanco);
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 20px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.03);
+}
+
+/* Control Responsivo de las Columnas de Administración */
+@media (max-width: 768px) {
+    .dashboard-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    .grid-pedidos-panel {
+        grid-template-columns: 1fr; /* Una columna fluida en pantallas verticales */
+    }
+}

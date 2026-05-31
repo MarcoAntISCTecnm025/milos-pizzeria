@@ -1,0 +1,450 @@
+/* ==========================================================================
+   MILO'S PIZZA - HOJA DE ESTILOS DEDICADA: INDEX PRO (DISEÑO EDITORIAL DE AUTOR)
+   ========================================================================== */
+
+:root {
+    --brand-red: #E31B13;
+    --brand-red-dark: #b6120c;
+    --brand-red-light: rgba(227, 27, 19, 0.08);
+    --dark-neutral: #1a1a1a;
+    --body-text: #4a4a4a;
+    --light-bg: #f5f6f8;
+    --border-color: #eef0f3;
+    --radius-lg: 16px;
+    --radius-md: 10px;
+    --transition-smooth: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* --- ESTILOS COMPLEMENTARIOS DE DISEÑO GLOBAL --- */
+.seccion-premium {
+    padding: 80px 6%;
+    max-width: 1300px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.seccion-premium.bg-light {
+    background-color: var(--light-bg);
+    max-width: 100%;
+    width: 100%;
+}
+
+.seccion-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 50px auto;
+}
+
+.seccion-header h2 {
+    font-size: 2.2rem;
+    color: var(--dark-neutral);
+    margin-bottom: 12px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.seccion-header p {
+    font-size: 1.05rem;
+    color: var(--body-text);
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   1. SECCIÓN HERO EVOLUCIONADA
+   ========================================================================== */
+.hero-inicio {
+    background: linear-gradient(135deg, #ffffff 0%, #fcfdfe 100%);
+    border-bottom: 1px solid var(--border-color);
+    box-sizing: border-box;
+}
+
+.hero-grid-wrapper {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 50px;
+    align-items: center;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 90px 6%;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.hero-tag {
+    background-color: var(--brand-red-light);
+    color: var(--brand-red);
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 {
+    font-size: 3.4rem;
+    color: var(--dark-neutral);
+    margin: 0 0 20px 0;
+    line-height: 1.15;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+}
+
+.hero-content h1 .text-brand {
+    color: var(--brand-red);
+    position: relative;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: var(--body-text);
+    line-height: 1.6;
+    margin: 0 0 35px 0;
+}
+
+/* Botón CTA Custom que rompe el molde genérico */
+.btn-cta-premium {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background-color: var(--dark-neutral);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 16px 32px;
+    border-radius: var(--radius-md);
+    font-size: 1.05rem;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: var(--transition-smooth);
+}
+
+.btn-cta-premium i {
+    transition: var(--transition-smooth);
+}
+
+.btn-cta-premium:hover {
+    background-color: var(--brand-red);
+    box-shadow: 0 12px 24px rgba(227, 27, 19, 0.25);
+    transform: translateY(-2px);
+}
+
+.btn-cta-premium:hover i {
+    transform: translateX(6px);
+}
+
+.hero-media {
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+/* Marco asimétrico de imagen para evitar verse plano */
+.hero-image-frame {
+    width: 100%;
+    max-width: 420px;
+    border-radius: var(--radius-lg);
+    background: #ffffff;
+    padding: 15px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    border: 1px solid var(--border-color);
+}
+
+.hero-img-element {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+    display: block;
+}
+
+/* ==========================================================================
+   2. REDISEÑO DE GALERÍA ESTILO EDITORIAL (CARDS SUSPENDIDAS)
+   ========================================================================== */
+.galeria-milos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 35px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.galeria-card-milos {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    border: 1px solid var(--border-color);
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+}
+
+.galeria-img-container {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    position: relative;
+    background-color: #eaeaea;
+}
+
+.galeria-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-smooth);
+}
+
+.galeria-content-box {
+    padding: 24px;
+    background: #ffffff;
+    border-top: 1px solid var(--border-color);
+}
+
+.galeria-meta {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--brand-red);
+    letter-spacing: 1.5px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.galeria-card-milos h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    color: var(--dark-neutral);
+    font-weight: 700;
+}
+
+/* Interacciones refinadas en HOVER */
+.galeria-card-milos:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 35px rgba(0,0,0,0.07);
+    border-color: rgba(227, 27, 19, 0.15);
+}
+
+.galeria-card-milos:hover .galeria-img-container img {
+    transform: scale(1.06);
+}
+
+/* ==========================================================================
+   3. REDISEÑO DE CONTACTO Y UBICACIÓN INTERACTIVA
+   ========================================================================== */
+.contacto-modern-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 45px;
+}
+
+/* Tarjeta contenedora del Mapa */
+.card-mapa-interactive {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-mapa-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 25px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card-mapa-header h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    color: var(--dark-neutral);
+}
+
+.direccion-sub {
+    margin: 4px 0 0 0;
+    font-size: 0.9rem;
+    color: var(--body-text);
+}
+
+.icon-indicator {
+    width: 45px;
+    height: 45px;
+    background-color: var(--brand-red-light);
+    color: var(--brand-red);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.map-wrapper {
+    position: relative;
+    padding-bottom: 60%; /* Relación fluida ideal */
+    height: 0;
+    overflow: hidden;
+    flex-grow: 1;
+}
+
+.map-wrapper iframe {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    border: 0;
+}
+
+/* Tarjeta contenedora de canales con estructura de Stack */
+.card-canales-communication {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.canales-header {
+    margin-bottom: 30px;
+}
+
+.canales-header h3 {
+    font-size: 1.8rem;
+    margin: 0 0 10px 0;
+    color: var(--dark-neutral);
+    font-weight: 800;
+}
+
+.canales-header p {
+    color: var(--body-text);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.canales-action-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Filas interactivas estilo App de última generación */
+.canal-row {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition-smooth);
+}
+
+.canal-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    color: #ffffff;
+    transition: var(--transition-smooth);
+}
+
+.canal-details {
+    margin-left: 20px;
+    flex-grow: 1;
+}
+
+.canal-title {
+    display: block;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--dark-neutral);
+}
+
+.canal-subtitle {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--body-text);
+    margin-top: 2px;
+}
+
+.arrow-action {
+    color: #b3b3b3;
+    font-size: 0.9rem;
+    transition: var(--transition-smooth);
+}
+
+/* Paletas Cromáticas Integradas Individualmente por Canal */
+.card-wa .canal-icon { background-color: #25D366; }
+.card-wa:hover { border-color: rgba(37, 211, 102, 0.3); background-color: rgba(37, 211, 102, 0.02); }
+
+.card-tel .canal-icon { background-color: var(--dark-neutral); }
+.card-tel:hover { border-color: rgba(26, 26, 26, 0.2); background-color: rgba(26, 26, 26, 0.02); }
+
+.card-fb .canal-icon { background-color: #1877F2; }
+.card-fb:hover { border-color: rgba(24, 119, 242, 0.3); background-color: rgba(24, 119, 242, 0.02); }
+
+.canal-row:hover .arrow-action {
+    transform: translateX(4px);
+    color: var(--dark-neutral);
+}
+
+/* ==========================================================================
+   ADAPTACIÓN RESPONSIVA COMPLETA (MÓVILES Y TABLETAS)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .hero-grid-wrapper {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 40px;
+        padding: 60px 6%;
+    }
+    
+    .hero-content {
+        align-items: center;
+    }
+    
+    .hero-content h1 {
+        font-size: 2.8rem;
+    }
+    
+    .contacto-modern-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+    
+    .seccion-premium {
+        padding: 60px 6%;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+    
+    .seccion-header h2 {
+        font-size: 1.8rem;
+    }
+    
+    .galeria-milos-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .canal-row {
+        padding: 16px;
+    }
+    
+    .canal-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 1.1rem;
+    }
+    
+    .canal-title {
+        font-size: 0.95rem;
+    }
+}

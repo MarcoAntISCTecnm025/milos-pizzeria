@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Cajero - Milo's Pizza</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js" defer></script>
+    <script type="module" src="js/dashboard.js"></script>
+</head>
+<body>
+
+    <header class="dash-header">
+        <div class="header-brand">
+            <i class="fa-solid fa-pizza-slice logo-icon"></i>
+            <h2>Milo's Pizza — Panel de Control</h2>
+        </div>
+        
+        <div class="header-actions">
+            <div class="header-status">
+                <span class="indicator-online"></span>
+                <span class="status-text">Canal Realtime Activo</span>
+            </div>
+            <button id="btn-cerrar-sesion" class="btn-logout">
+                <i class="fa-solid fa-right-from-bracket"></i> Salir
+            </button>
+        </div>
+    </header>
+
+    <main class="dashboard-kanban">
+        <div class="kanban-column col-pendiente" data-estado="Pendiente">
+            <div class="column-header">
+                <h3><i class="fa-solid fa-clock"></i> Pendientes</h3>
+                <span class="badge-count" id="count-pendiente">0</span>
+            </div>
+            <div class="cards-container" id="lista-pendiente"></div>
+        </div>
+
+        <div class="kanban-column col-preparacion" data-estado="En preparación">
+            <div class="column-header">
+                <h3><i class="fa-solid fa-fire"></i> En Preparación</h3>
+                <span class="badge-count" id="count-preparacion">0</span>
+            </div>
+            <div class="cards-container" id="lista-preparacion"></div>
+        </div>
+
+        <div class="kanban-column col-camino" data-estado="En camino">
+            <div class="column-header">
+                <h3><i class="fa-solid fa-motorcycle"></i> En Camino</h3>
+                <span class="badge-count" id="count-camino">0</span>
+            </div>
+            <div class="cards-container" id="lista-camino"></div>
+        </div>
+
+        <div class="kanban-column col-entregado" data-estado="Entregado">
+            <div class="column-header">
+                <h3><i class="fa-solid fa-circle-check"></i> Entregados</h3>
+                <span class="badge-count" id="count-entregado">0</span>
+            </div>
+            <div class="cards-container" id="lista-entregado"></div>
+        </div>
+    </main>
+
+</body>
+</html>
