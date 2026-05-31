@@ -82,10 +82,21 @@ document.addEventListener("DOMContentLoaded", () => {
     async function cargarPedidosIniciales() {
         console.log("Iniciando carga de pedidos...");
         
-        // Quitamos los filtros temporales para ver si trae al menos algo
+        // Esta consulta trae el pedido, el cliente, y los productos asociados
         const { data, error } = await supabaseClient
             .from('pedidos')
-            .select('id_pedido, estado_pedido, direccion_envio, fecha_hora, clientes(nombre)');
+            .select(`
+                id_pedido, 
+                estado_pedido, 
+                direccion_envio, 
+                fecha_hora, 
+                tipo_entrega,
+                clientes(nombre),
+                detalles_pedidos(
+                    cantidad,
+                    productos(nombre)
+                )
+            `);
 
         if (error) {
             console.error("ERROR EN SELECT:", error);
@@ -93,11 +104,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (!data || data.length === 0) {
-            console.warn("La tabla 'pedidos' está vacía o el SELECT no devolvió registros.");
+            console.warn("La tabla 'pedidos' está vacía.");
         } else {
-            console.log("PEDIDOS RECUPERADOS:", data);
-            
-            // Limpiamos y pintamos
             Object.values(columnasDom).forEach(div => div.innerHTML = "");
             data.forEach(p => insertarTarjetaEnPantalla(p));
             actualizarContadores();
@@ -152,6 +160,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const contenedor = columnasDom[pedido.estado_pedido];
         if (!contenedor) return;
 
+        const listaProductos = pedido.detalles_pedidos?.map(item => 
+            `<li style="margin-left: 20px;">${item.cantidad}x ${item.productos?.nombre || 'Producto'}</li>`
+        ).join('') || '<li>Sin productos</li>';
+
         const tarjeta = document.createElement("div");
         tarjeta.className = "pedido-card";
         tarjeta.id = `card-id-${pedido.id_pedido}`;
@@ -180,11 +192,14 @@ document.addEventListener("DOMContentLoaded", () => {
         tarjeta.innerHTML = `
             <div class="card-meta">
                 <strong>ORDEN #${pedido.id_pedido}</strong>
-                <span>${hora}</span>
             </div>
-            <h4 style="font-size: 1.1rem; margin: 10px 0;">${pedido.clientes?.nombre || 'Cliente'}</h4>
-            <p style="font-size: 0.9rem; color: #64748b;">${pedido.direccion_envio}</p>
-            <div class="card-acciones" style="margin-top: 15px;">${btnHtml}</div>
+            <h4>${pedido.clientes?.nombre || 'Cliente'}</h4>
+            <p style="font-size: 0.8rem; color: #64748b;">${pedido.direccion_envio}</p>
+            <div class="pedido-items">
+                <p><strong>Productos:</strong></p>
+                <ul>${listaProductos}</ul>
+            </div>
+            <div class="card-acciones">${btnHtml}</div>
         `;
         contenedor.appendChild(tarjeta);
     }
