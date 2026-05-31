@@ -1,6 +1,20 @@
 // js/dashboard.js
 document.addEventListener("DOMContentLoaded", () => {
 
+    // Mostrar nombre y hora
+    const sesion = JSON.parse(sessionStorage.getItem("usuario_milos"));
+    const nombreCajero = sesion?.nombre || "Cajero";
+
+    // Inserta esto en tu HTML mediante JS o ten un elemento <div id="welcome-msg"></div>
+    const welcomeDiv = document.createElement("div");
+    welcomeDiv.className = "cajero-info";
+    welcomeDiv.innerHTML = `<h3>Hola, ${nombreCajero}</h3><p id="clock"></p>`;
+    document.querySelector(".dash-header").prepend(welcomeDiv);
+
+    setInterval(() => {
+        document.getElementById("clock").textContent = new Date().toLocaleTimeString();
+    }, 1000);
+
     // 0. CAPA DE PROTECCIÓN Y SESIÓN
     const sesionActiva = JSON.parse(sessionStorage.getItem("usuario_milos"));
     if (!sesionActiva) {
@@ -90,6 +104,49 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    async function cargarInventario() {
+        const { data: productos, error } = await supabaseClient
+            .from('productos')
+            .select('*');
+
+        if (error) {
+            console.error("Error al cargar inventario:", error);
+            return;
+        }
+
+        const lista = document.getElementById("lista-inventario");
+        lista.innerHTML = "";
+
+        productos.forEach(prod => {
+            // AQUÍ ESTÁ EL CAMBIO: Usamos prod.id_producto
+            const item = document.createElement("div");
+            item.className = `producto-item ${prod.disponible ? '' : 'agotado'}`;
+            // En js/dashboard.js, dentro de cargarInventario:
+            item.innerHTML = `
+                <span>${prod.nombre}</span>
+                <button class="btn-toggle" data-id="${prod.id_producto}" data-estado="${prod.disponible}">
+                    ${prod.disponible ? 'Desactivar' : 'Activar'}
+                </button>
+            `;
+            lista.appendChild(item);
+        });
+    }
+
+    // Función global para el botón
+    window.toggleDisponibilidad = async (id, estadoActual) => {
+        // AQUÍ ESTÁ EL CAMBIO: Filtramos por 'id_producto'
+        const { error } = await supabaseClient
+            .from('productos')
+            .update({ disponible: !estadoActual })
+            .eq('id_producto', id); 
+
+        if (error) {
+            console.error("Error al actualizar:", error);
+        } else {
+            cargarInventario(); // Recarga la lista correctamente
+        }
+    };
+
     // 3. CONSTRUCCIÓN DE TARJETAS
     function insertarTarjetaEnPantalla(pedido) {
         const contenedor = columnasDom[pedido.estado_pedido];
@@ -121,10 +178,13 @@ document.addEventListener("DOMContentLoaded", () => {
         const hora = pedido.fecha_hora ? new Date(pedido.fecha_hora).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : '--:--';
         
         tarjeta.innerHTML = `
-            <div class="card-meta"><span>#00${pedido.id_pedido}</span><span>${hora}</span></div>
-            <h4>${pedido.clientes?.nombre || 'Cliente Anónimo'}</h4>
-            <p>${pedido.direccion_envio}</p>
-            <div class="card-acciones">${btnHtml}</div>
+            <div class="card-meta">
+                <strong>ORDEN #${pedido.id_pedido}</strong>
+                <span>${hora}</span>
+            </div>
+            <h4 style="font-size: 1.1rem; margin: 10px 0;">${pedido.clientes?.nombre || 'Cliente'}</h4>
+            <p style="font-size: 0.9rem; color: #64748b;">${pedido.direccion_envio}</p>
+            <div class="card-acciones" style="margin-top: 15px;">${btnHtml}</div>
         `;
         contenedor.appendChild(tarjeta);
     }
@@ -188,9 +248,32 @@ async function initDashboard() {
     }
 }
 
+    // En tu archivo dashboard.js, dentro de la función de listener que creaste:
+    document.getElementById("lista-inventario").addEventListener("click", async (e) => {
+        if (e.target.classList.contains("btn-toggle")) {
+            const id = e.target.dataset.id;
+            const estadoActual = e.target.dataset.estado === "true";
+
+            // Llamada a la función segura
+            const { error } = await supabaseClient.rpc('actualizar_disponibilidad_producto', { 
+                p_id: id, 
+                p_estado: !estadoActual 
+            });
+
+            if (error) {
+                console.error("Error al actualizar mediante RPC:", error);
+            } else {
+                cargarInventario();
+            }
+        }
+    });
+
+
+cargarPedidosIniciales();
+
+// AGREGA ESTA LÍNEA PARA QUE CARGUE EL INVENTARIO
+cargarInventario();
 // Y finalmente, ejecuta la función:
 initDashboard();
 
-    // Ejecutar carga inicial al abrir
-    cargarPedidosIniciales();
 });

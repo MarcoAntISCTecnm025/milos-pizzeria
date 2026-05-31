@@ -2,21 +2,19 @@
 document.addEventListener("DOMContentLoaded", async () => {
     const menuContainer = document.getElementById("menu-container");
 
-    // Función auxiliar para actualizar el contador visual del header (badge)
+    // Función auxiliar para actualizar el contador visual del header
     function actualizarContadorHeader() {
         const contadorElemento = document.getElementById("contador-carrito");
         if (!contadorElemento) return;
 
         const carrito = JSON.parse(localStorage.getItem("carrito_milos")) || [];
-        // Sumamos las cantidades de todos los ítems agregados
         const totalProductos = carrito.reduce((acum, item) => acum + item.cantidad, 0);
         contadorElemento.textContent = totalProductos;
     }
 
-    // Inicializar el contador en cuanto se monta la página
     actualizarContadorHeader();
 
-    // Consultar todos los productos disponibles en la BD
+    // Consultamos los productos UNA SOLA VEZ
     const { data: productos, error } = await supabaseClient
         .from('productos')
         .select('*')
@@ -28,24 +26,21 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
     }
 
-    if (productos && productos.length === 0) {
+    if (!productos || productos.length === 0) {
         menuContainer.innerHTML = "<p>No hay productos activos por el momento.</p>";
         return;
     }
 
     menuContainer.innerHTML = ""; // Limpiar mensaje de carga
 
+    // Renderizado de tarjetas
     productos.forEach(prod => {
-        // Usamos la columna url_imagen de la base de datos, 
-        // y si viene vacía o nula, usamos la imagen por defecto.
         const imgUrl = prod.url_imagen || "img/pizza-default.jpg";
-
         const idProducto = prod.id_producto || prod.id;
 
         const card = document.createElement("article");
         card.className = "pizza-card";
         
-        // Fíjate qué limpio queda el template ahora
         card.innerHTML = `
             <div class="pizza-card-media">
                 <img src="${imgUrl}" alt="${prod.nombre}" class="pizza-img" 
@@ -66,7 +61,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         
         menuContainer.appendChild(card);
     });
-    // Delegación de eventos para agregar elementos al carrito en LocalStorage
+
+    // Delegación de eventos para agregar elementos al carrito
     menuContainer.addEventListener("click", (e) => {
         if (e.target.classList.contains("btn-agregar-carrito")) {
             const id = e.target.getAttribute("data-id");
@@ -74,8 +70,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             const precio = parseFloat(e.target.getAttribute("data-precio"));
 
             let carrito = JSON.parse(localStorage.getItem("carrito_milos")) || [];
-            
-            // Buscar si ya existía ese mismo producto en la orden acumulada
             const index = carrito.findIndex(item => item.id === id);
 
             if (index !== -1) {
@@ -85,11 +79,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
 
             localStorage.setItem("carrito_milos", JSON.stringify(carrito));
-            
-            // 1. Sincronizar la burbuja del header instantáneamente
             actualizarContadorHeader();
 
-            // 2. Notificación visual ligera en el botón
             const btnOriginal = e.target.textContent;
             e.target.textContent = "¡Añadido! ✓";
             e.target.style.backgroundColor = "#25D366";

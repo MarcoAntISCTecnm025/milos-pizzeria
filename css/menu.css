@@ -389,3 +389,14 @@ footer {
         font-size: 1.3rem;
     }
 }
+.card-prod.bloqueado {
+    opacity: 0.5;
+    filter: grayscale(1);
+    pointer-events: none; /* Evita que el cliente haga clic */
+}
+.tag-agotado {
+    background: #ef4444;
+    color: white;
+    padding: 5px;
+    border-radius: 4px;
+}
