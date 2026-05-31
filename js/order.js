@@ -167,9 +167,13 @@ document.addEventListener("DOMContentLoaded", () => {
                         <div class="ticket-id">#${pedido.id_pedido}</div>
                         <p>Estamos preparando todo en cocina.</p>
                     </div>
-                    <div class="ticket-footer" style="display: flex; flex-direction: column; gap: 10px;">
-                        <a href="seguimiento.html?id=${pedido.id_pedido}" class="btn" style="background-color: #007bff;">Ver estado en tiempo real</a>
-                        <a href="menu.html" class="btn" style="background-color: #6c757d;">Hacer otro pedido</a>
+                    <div class="ticket-footer" style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
+                        <a href="seguimiento.html?id=${pedido.id_pedido}" class="btn-premium btn-seguimiento">
+                            <i class="fa-solid fa-truck-fast"></i> Ver estado en tiempo real
+                        </a>
+                        <a href="menu.html" class="btn-premium btn-menu">
+                            <i class="fa-solid fa-pizza-slice"></i> Hacer otro pedido
+                        </a>
                     </div>
                 </div>
             `;
